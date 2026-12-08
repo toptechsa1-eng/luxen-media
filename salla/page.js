@@ -1,6 +1,126 @@
 /* LXK page (#lxk): runs only where the #كم_رقمك page block exists */
 !function(){function run(){if(!document.getElementById('lxk'))return;
 LXR=document.getElementById('lxk');LXR.querySelectorAll('.trk').forEach(function(t){t.innerHTML+=t.innerHTML});
+/* English version of the #lxk page: runs only when the store is in English (/en) */
+(function(){
+var EN=document.documentElement.lang==='en'||/^\/en(\/|$)/.test(location.pathname);
+window.LXK_EN=EN;if(!EN)return;
+var D={
+'أظافرك قوية وطويلة أو ترجع فلوسك دبل':'Strong, long nails or 2× your money back',
+'كل صندوق فيه كرت برقمك ورقمك هو ضمانك':'Your numbered card is your guarantee',
+'نتيجة عميلة حقيقية بدون فلتر':'A real customer, no filter',
+'سيروم لوكسين للأظافر 15 مل':'LUXEN Nail Serum 15 ml',
+'+ كريم ومبرد زجاجي وشنطة مجانًا':'+ free cream, glass file and bag',
+'199 ريال':'199 SAR',
+'وفّرتي 237 ريال':'You save 237 SAR',
+'اطلبي الحين ووفّري 237 ريال':'Order now and save 237 SAR',
+'★★★★★ 4.9 · أكثر من 35 ألف طلب · أو 4 دفعات 49.75 ريال':'★★★★★ 4.9 · 35,000+ orders · or 4 × 49.75 SAR',
+'لكل مشكلة ولها حل':'Every problem has a fix',
+'كذا كانت قبل السيروم':'Before the serum',
+'المشكلة':'The problem',
+'مع السيروم':'With the serum',
+'تتكسر':'They break',
+'من الشغل والصابون والجل':'From chores, soap and gel',
+'تصير أقوى':'They get stronger',
+'من أول 3 أيام':'From the first 3 days',
+'ما تطول':'They won’t grow',
+'كل ما طولت انكسرت':'They break as soon as they grow',
+'تطول وتثبت':'They grow and stay',
+'الفرق الحقيقي بعد 14 يوم':'The real change after 14 days',
+'الجلدة ناشفة':'Dry cuticles',
+'تتشقق وتوجع':'They crack and hurt',
+'ترطيب فوري':'Instant moisture',
+'من أول مرة':'From the first use',
+'باهتة':'Dull',
+'شكلها تعبان بدون طلاء':'They look tired without polish',
+'لمعة طبيعية':'Natural shine',
+'كأنك طالعة من الصالون':'Like you just left the salon',
+'4 مشاكل في حل واحد':'4 problems, one solution',
+'وإذا ما انحلت فلوسك ترجع دبل':'If it doesn’t work, you get double your money back',
+'النتيجة':'The result',
+'قبل وبعد':'Before & after',
+'اسحبي الخط · صور عميلة حقيقية':'Drag the line · real customer photos',
+'قبل':'Before','بعد':'After',
+'#كم_رقمك':'#WhatsYourNumber',
+'طلع لهم الكرت وضمنوا الضمان':'They got their card and their guarantee',
+'رقم كرتك':'Your card number',
+'= رقم ضمانك الدبل':'= your double guarantee number',
+'مترددة؟ دام معك الكرت ضمانك يحميك':'Not sure? Your card protects you',
+'ما فرق معك خلال 30 يوم؟':'No difference within 30 days?',
+'نرجّع لك فلوسك دبل':'We refund you double',
+'احسبيها معنا':'Do the math',
+'سيروم و3 هدايا مجانًا':'Serum + 3 free gifts',
+'سيروم لوكسين 15 مل':'LUXEN Serum 15 ml',
+'غذاء يوصل لجذور الظفر':'Nourishes down to the nail root',
+'كريم 50 مل':'Cream 50 ml',
+'ترطيب ليدك وجسمك كله':'Moisture for your hands and whole body',
+'مجانًا':'Free',
+'69 ريال':'69 SAR','19 ريال':'19 SAR','49 ريال':'49 SAR','436 ريال':'436 SAR',
+'المبرد الزجاجي':'Glass nail file',
+'شكّلي أظافرك قبل السيروم':'Shape your nails before the serum',
+'الشنطة العنّابية':'Burgundy bag',
+'روتينك معك وين ما رحتي':'Your routine, wherever you go',
+'قيمة الصندوق':'Box value',
+'تدفعين 199':'You pay 199',
+'وفّرتي 237':'You save 237',
+'المطلوب منك':'You pay',
+'★★★★★ 4.9 · أكثر من 35 ألف طلب':'★★★★★ 4.9 · 35,000+ orders',
+'وش قالوا البنات؟':'What customers say',
+'ضمان دبل':'Double guarantee',
+'جرّبيه 30 يوم، ما شفتي فرق؟':'Try it for 30 days. No difference?',
+'نرجّع لك فلوسك دبل · يعني ما عندك شي تخسرينه':'We refund you double, so you have nothing to lose',
+'1 · أول يوم':'Day 1',
+'صوّري أظافرك قبل ما تبدين':'Photo your nails before you start',
+'2 · بعد 30 يوم':'Day 30',
+'صوّريها مرة ثانية':'Photo them again',
+'3 · واتساب':'WhatsApp',
+'ارسلي الصورتين ورقم كرتك ونرجّع فلوسك دبل':'Send both photos and your card number',
+'مطالبة الضمان على واتساب':'Claim the guarantee on WhatsApp',
+'أسئلة تجيك الحين':'Questions you may have',
+'متى أشوف نتيجة؟':'When will I see results?',
+'تبان النتيجة من أول 3 أيام والفرق الحقيقي يبدأ بعد 14 يوم. ومع الاستمرار لين 45 يوم تصير أظافرك طويلة وقوية ولامعة':'You see results from the first 3 days, and the real change starts after 14 days. Keep going to 45 days for long, strong, shiny nails.',
+'كيف أستخدمه؟':'How do I use it?',
+'3 مرات يومياً على أظافر نظيفة وجافة. شكّلي بالمبرد وحطي السيروم بالفرشاة وكمّلي بالكريم':'3 times a day on clean, dry nails. Shape them with the file, apply the serum with the brush, then finish with the cream.',
+'يمنع الوضوء؟':'Does it block wudu?',
+'لا ما يمنع الوضوء':'No, it doesn’t block wudu.',
+'آمن للحامل والمرضع؟':'Is it safe in pregnancy and breastfeeding?',
+'إيه آمن للحامل والمرضع ومرخّص من هيئة الغذاء والدواء':'Yes, it’s safe in pregnancy and breastfeeding, and it’s licensed by the SFDA.',
+'متى يوصلني؟':'When will it arrive?',
+'داخل السعودية بكرة أو بعده والتوصيل مجاني. ونشحن لدول الخليج':'In Saudi Arabia, tomorrow or the day after, with free delivery. We also ship to the Gulf.',
+'أقدر أقسّط؟':'Can I pay in instalments?',
+'إيه قسّميها على 4 دفعات مع تابي أو تمارا بدون فوائد أو رسوم':'Yes, split it into 4 payments with Tabby or Tamara, with no interest or fees.',
+'كيف أطالب بالضمان؟':'How do I claim the guarantee?',
+'صوّري أظافرك أول يوم وبعد 30 يوم، وارسلي الصورتين مع رقم كرتك على واتساب 0568642599، ولو ما فرق معك نرجّع لك فلوسك دبل':'Photograph your nails on day one and after 30 days, then send both photos with your card number on WhatsApp 0568642599. If there’s no difference, we refund you double.',
+'بدل':'was',
+'أبغى أطلب وأضمن الكرت':'Order now and get your card',
+'إغلاق':'Close',
+'أظافر عميلة بعد السيروم':'A customer’s nails after the serum',
+'سيروم LUXEN':'LUXEN serum',
+'طرق الدفع':'Payment methods',
+'مدى':'mada','فيزا وماستركارد':'Visa and Mastercard','مدفوع':'Madfu','تابي':'Tabby','تمارا':'Tamara',
+'أظافر مكسورة قبل السيروم':'Broken nails before the serum',
+'اسحبي للمقارنة':'Drag to compare',
+'اسحبي يمين ويسار وشوفي فيديوهات العميلات':'Swipe to watch customer videos',
+'سيروم LUXEN للأظافر':'LUXEN nail serum',
+'كريم LUXEN':'LUXEN cream',
+'شنطة LUXEN':'LUXEN bag',
+'صور أظافر عميلاتنا':'Our customers’ nails',
+'صور البنات':'Customer photos',
+'←':'→'
+};
+var AI='٠١٢٣٤٥٦٧٨٩';
+function norm(s){return s.replace(/[٠-٩]/g,function(c){return AI.indexOf(c)}).replace(/\s+/g,' ').trim();}
+function tx(s){var k=norm(s);if(D.hasOwnProperty(k))return D[k];var m=k.match(/^(.*?)\s*←$/);if(m&&D[m[1]])return D[m[1]]+' →';return null;}
+function walk(root){if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.trk,.belt')?2:1;}}),n,list=[];
+ while(n=w.nextNode())list.push(n);
+ list.forEach(function(n){if(!/\S/.test(n.nodeValue))return;var t=tx(n.nodeValue);if(t!=null){var lead=n.nodeValue.match(/^\s*/)[0],tr=n.nodeValue.match(/\s*$/)[0];n.nodeValue=lead+t+tr;}});
+ root.querySelectorAll('[alt],[aria-label]').forEach(function(e){['alt','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var t=tx(v);if(t!=null)e.setAttribute(a,t);}});});}
+window.LXK_TR=walk;
+LXR.setAttribute('dir','ltr');LXR.setAttribute('lang','en');
+walk(LXR);
+})();
+
 var LXR=document.getElementById('lxk')||document;window.LX_VIDEOS=[{"k": "c02", "n": "952", "name": "ريتاج المطيري"}, {"k": "c03", "n": "154", "name": "فاطمه عبدالله"}, {"k": "c04", "n": "365", "name": "في"}, {"k": "c05", "n": "656", "name": "مشاعل"}, {"k": "c06", "n": "651", "name": "ابرار محمد"}, {"k": "c07", "n": "522", "name": "فاطمه"}, {"k": "c08", "n": "981", "name": "ميرال"}, {"k": "c09", "n": "415", "name": "ام الريم"}, {"k": "c10", "n": "104", "name": "الهنوف"}, {"k": "c11", "n": "66", "name": "رولا"}, {"k": "c13", "n": "889", "name": "بشاير"}, {"k": "c14", "n": "600", "name": "فاطمه"}, {"k": "c15", "n": "828", "name": "عبير"}, {"k": "c17", "n": "807", "name": "Byari"}, {"k": "c19", "n": "535", "name": "مي"}, {"k": "athar", "n": "247", "name": "اثر"}, {"k": "hanay", "n": "285", "name": "هناي"}, {"k": "salwa", "n": "173", "name": "سلوى"}, {"k": "c25", "n": "253", "name": "نسرين"}, {"k": "c27", "n": "754", "name": "بتول"}, {"k": "raghad", "n": "698", "name": "رغد"}, {"k": "c31", "n": "927", "name": "ليان محمد"}, {"k": "c32", "n": "433", "name": "العنود"}, {"k": "c33", "n": "398", "name": "عايشه ناصر"}, {"k": "october", "n": "861", "name": "منال"}, {"k": "c35", "n": "198", "name": "ليان سلطان"}, {"k": "c37", "n": "45", "name": "اللولو عبدالوهاب"}, {"k": "c39", "n": "407", "name": "اميره"}, {"k": "c40", "n": "461", "name": "سجى"}, {"k": "c42", "n": "912", "name": "هنادي عبدالله"}, {"k": "c43", "n": "436", "name": "يارا"}, {"k": "c46", "n": "291", "name": "ريما عبدالعزيز"}, {"k": "c47", "n": "459", "name": "اسرار"}, {"k": "c48", "n": "185", "name": "جواهر"}, {"k": "riyadh", "n": "511", "name": "أسماء"}, {"k": "c28", "n": null, "name": "عفاف الغامدي"}, {"k": "tota", "n": null, "name": "جنى القحطاني"}];window.LX_REVIEWS=[{"img": "rv_new", "t": "أظافري صارت هاند موديل بسبب السيروم!", "who": "أفنان علي"}, {"img": "rv_hanan", "t": "واقسم بالله الزيت اسطوري ويطول الاظافر صدق", "who": "حنان السويلم · الرياض"}, {"img": "rv_hajar", "t": "في اقل من ١٠ ايام والله طولي اضافري بشكل!", "who": "هاجر · جدة"}, {"img": "rv_r", "t": "تقريبا لي اسبوع وخيالي المنتج اظافري صارت اقوى وفيها لمعه صحية", "who": "R · الخبر"}, {"img": "rv_shoug", "t": "شكراً لوكسين منجد المنتج يستاهل كل ريال", "who": "شوق · جدة"}];
 var LXR=document.getElementById('lxk')||document;(function(){
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +165,7 @@ addEventListener('resize',()=>{layout();paint();});layout();
 let moved=false;
 const cards=V.map((v,i)=>{const el=document.createElement('button');el.type='button';el.className='vc';
  el.setAttribute('aria-label',v.name+(v.n?' رقمها '+v.n:'')+' — فيديو '+(i+1)+' من '+N);
- el.innerHTML=`<span class="in"><img src="https://toptechsa1-eng.github.io/luxen-media/v/${v.k}.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span class="sc"></span><span class="nm">${v.name}</span><span class="ft"><span class="num">${v.n?'رقمها '+v.n:'كرتها معها'}</span><span class="gt">✓ عندها ضمان دبل</span></span><span class="pl">▶</span></span>`;
+ el.innerHTML=`<span class="in"><img src="https://toptechsa1-eng.github.io/luxen-media/v/${v.k}.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span class="sc"></span><span class="nm">${v.name}</span><span class="ft"><span class="num">${v.n?(window.LXK_EN?'Card No. ':'رقمها ')+v.n:(window.LXK_EN?'Has her card':'كرتها معها')}</span><span class="gt">${window.LXK_EN?'✓ Double guarantee':'✓ عندها ضمان دبل'}</span></span><span class="pl">▶</span></span>`;
  el.addEventListener('click',()=>{if(moved)return;const a=((Math.round(pos)%N)+N)%N;if(a===i)openV(v);else go(i);});
  deck.appendChild(el);return el;});
 let pos=0,target=0;const wrap=o=>{o=((o%N)+N)%N;return o>N/2?o-N:o;};
@@ -83,7 +203,7 @@ stage.addEventListener('mouseenter',()=>{hovering=true;syncAuto();});stage.addEv
 document.addEventListener('visibilitychange',syncAuto);
 new IntersectionObserver(es=>es.forEach(en=>{inView=en.isIntersecting;if(!inView&&playing>=0){const pv=cards[playing].querySelector('video');if(pv)pv.pause();}else if(inView){const pv=playing>=0&&cards[playing].querySelector('video');if(pv)pv.play().catch(()=>{});}syncAuto();}),{rootMargin:'100px'}).observe(vsec);
 paint();requestAnimationFrame(frame);
-function openV(v){F.src='https://toptechsa1-eng.github.io/luxen-media/v/'+v.k+'.mp4';F.poster='https://toptechsa1-eng.github.io/luxen-media/v/'+v.k+'.jpg';cap.textContent=v.name+(v.n?' · كرت رقم '+v.n:'')+' · عندها ضمان دبل لو ما فرق معها';
+function openV(v){F.src='https://toptechsa1-eng.github.io/luxen-media/v/'+v.k+'.mp4';F.poster='https://toptechsa1-eng.github.io/luxen-media/v/'+v.k+'.jpg';cap.textContent=window.LXK_EN?v.name+(v.n?' · Card No. '+v.n:'')+' · double money back if she sees no difference':v.name+(v.n?' · كرت رقم '+v.n:'')+' · عندها ضمان دبل لو ما فرق معها';
  M.hidden=false;document.body.classList.add('vm');const pv=playing>=0&&cards[playing].querySelector('video');if(pv)pv.pause();syncAuto();const p=F.play();p&&p.catch(()=>{});}
 function closeV(){F.pause();F.removeAttribute('src');F.load();M.hidden=true;document.body.classList.remove('vm');const pv=playing>=0&&cards[playing].querySelector('video');if(pv)pv.play().catch(()=>{});syncAuto();}
 M.querySelector('.vx').addEventListener('click',closeV);M.addEventListener('click',e=>{if(e.target===M)closeV();});addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)closeV();});
@@ -117,4 +237,5 @@ const bar=$('.bar'),off=$('[data-offer]');new IntersectionObserver(es=>es.forEac
 /* box tally */
 (function(){var rows=LXR.querySelectorAll('#bxl .row');if(!rows.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});rows.forEach(function(r,i){r.style.transitionDelay=(i*.12)+'s';io.observe(r)});var bx=document.getElementById('bxm');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bx.querySelector('.track i').style.width=(199/436*100)+'%';bx.querySelector('.track em').style.width=(237/436*100)+'%';o.disconnect()}},{threshold:.5}).observe(bx)})();
 
+(function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
 }var n=0,t=setInterval(function(){if(document.getElementById('lxk')){clearInterval(t);try{run()}catch(e){console.error('LXK',e)}}else if(++n>300)clearInterval(t)},100);}();

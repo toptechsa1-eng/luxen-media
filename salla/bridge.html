@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>bridge</title>
+<script>
+(async function(){
+  var files=['component.html','page.css','page.js'],out={};
+  for(var i=0;i<files.length;i++){var r=await fetch(files[i],{cache:'no-store'});out[files[i]]=await r.text();}
+  parent.postMessage({lxBridge:true,files:out},'https://s.salla.sa');
+})();
+</script>

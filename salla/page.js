@@ -117,4 +117,4 @@ const bar=$('.bar'),off=$('[data-offer]');new IntersectionObserver(es=>es.forEac
 /* box tally */
 (function(){var rows=LXR.querySelectorAll('#bxl .row');if(!rows.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});rows.forEach(function(r,i){r.style.transitionDelay=(i*.12)+'s';io.observe(r)});var bx=document.getElementById('bxm');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bx.querySelector('.track i').style.width=(199/436*100)+'%';bx.querySelector('.track em').style.width=(237/436*100)+'%';o.disconnect()}},{threshold:.5}).observe(bx)})();
 
-}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();}();
+}var n=0,t=setInterval(function(){if(document.getElementById('lxk')){clearInterval(t);try{run()}catch(e){console.error('LXK',e)}}else if(++n>300)clearInterval(t)},100);}();

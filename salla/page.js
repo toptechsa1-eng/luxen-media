@@ -300,7 +300,7 @@ N.querySelector('.nx').setAttribute('aria-label',EN?'Close':'إغلاق');
 N.addEventListener('click',function(e){if(e.target.closest('.nx'))hide();else if(e.target.closest('.nb')){tk('LX_Nudge_Click',{type:N.getAttribute('data-k'),ab:ab})}});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-x=lxbuy]')){bought=true;ls('lxq_buy','1');setTimeout(hide,300)}},true);
 /* 1. she stays on the price box without buying */
-var off=LXR.querySelector('[data-offer]'),pt;if(off&&'IntersectionObserver'in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){pt=setTimeout(function(){show('price')},7000)}else clearTimeout(pt)},{threshold:.6}).observe(off)}
+var off=LXR.querySelector('[data-offer]'),pt;if(off&&'IntersectionObserver'in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){pt=setTimeout(function(){show('price')},5000)}else clearTimeout(pt)},{threshold:.6}).observe(off)}
 /* 2. she leaves the page and comes back */
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000)setTimeout(function(){show('back')},800)});
 /* 3. she reaches the questions at the end without buying */

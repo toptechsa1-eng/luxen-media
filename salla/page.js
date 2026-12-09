@@ -106,7 +106,19 @@ var D={
 'شنطة LUXEN':'LUXEN bag',
 'صور أظافر عميلاتنا':'Our customers’ nails',
 'صور البنات':'Customer photos',
-'←':'→'
+'←':'→',
+'مو متأكدة؟ اعرفي وش يحتاج ظفرك في 30 ثانية':'Not sure? Find out what your nails need in 30 seconds',
+'اختبار الأظافر':'Nail quiz','اختبار 30 ثانية':'30-second quiz','وش نوع أظافرك؟':'What type are your nails?',
+'جاوبي على 3 أسئلة ونقولك وش يحتاج ظفرك، ونرسل لك روتين 30 يوم على الواتساب مجانًا':'Answer 3 questions and we will tell you what your nails need, and send you a free 30-day routine on WhatsApp',
+'ابدئي الاختبار':'Start the quiz','رجوع':'Back','سؤال 1 من 3':'Question 1 of 3','سؤال 2 من 3':'Question 2 of 3','سؤال 3 من 3':'Question 3 of 3',
+'وش أكثر شي يضايقك في أظافرك؟':'What bothers you most about your nails?','تتكسر بسرعة':'They break easily',
+'ركّبتي جل أو أكريليك آخر 6 شهور؟':'Gel or acrylic in the last 6 months?','إيه، باستمرار':'Yes, regularly','كل شهر تقريبًا':'About every month',
+'مرة أو مرتين':'Once or twice','في المناسبات':'For occasions','لا':'No','أظافري طبيعية':'My nails are natural',
+'كم مرة يدك في الماي باليوم؟':'How often are your hands in water each day?','كثير':'A lot','شغل بيت، وضوء، غسيل':'Housework, wudu, washing',
+'متوسط':'Average','الوضوء والأساسيات':'Wudu and the basics','قليل':'Rarely','نادرًا':'Hardly ever',
+'نتيجتك':'Your result','ارسلي لي الروتين على الواتساب':'Send me the routine on WhatsApp','أعيدي الاختبار':'Retake the quiz',
+'أ':'A','ب':'B','ج':'C','د':'D'
+
 };
 var AI='٠١٢٣٤٥٦٧٨٩';
 function norm(s){return s.replace(/[٠-٩]/g,function(c){return AI.indexOf(c)}).replace(/\s+/g,' ').trim();}
@@ -236,6 +248,33 @@ const bar=$('.bar'),off=$('[data-offer]');new IntersectionObserver(es=>es.forEac
 
 /* box tally */
 (function(){var rows=LXR.querySelectorAll('#bxl .row');if(!rows.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});rows.forEach(function(r,i){r.style.transitionDelay=(i*.12)+'s';io.observe(r)});var bx=document.getElementById('bxm');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bx.querySelector('.track i').style.width=(199/436*100)+'%';bx.querySelector('.track em').style.width=(237/436*100)+'%';o.disconnect()}},{threshold:.5}).observe(bx)})();
+/* quiz: «وش نوع أظافرك؟» bottom sheet. Opens from the link under the offer, or (for half the visitors) when she hesitates. Never after a buy click. */
+(function(){var Q=LXR.querySelector('#lxq');if(!Q)return;var EN=!!window.LXK_EN,B=document.body,s=0,ans=[],opened=false,bought=false;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function tk(ev,p){try{window.ttq&&ttq.track(ev,p||{})}catch(e){}}
+var ab=ls('lxq_ab');if(!ab){ab=Math.random()<.5?'A':'B';ls('lxq_ab',ab)}
+if(ls('lxq_buy'))bought=true;
+var R=EN?[['Your nails are weak and need strength','Your nails break because they are dry inside, and water and soap make it worse.'],['Your nails need nourishing from the root','Your nails grow, but break before they reach the length you want.'],['Your cuticles need daily moisture','The skin around the nail is dry, and that affects how the whole nail looks.'],['Your nails need a natural shine','Your nails are healthy but have lost their shine and look tired without polish.']]
+:[['أظافرك ضعيفة وتحتاج تقوية','ظفرك ينكسر لأنه ناشف من الداخل، والماي والصابون يزيدونه.'],['أظافرك تحتاج تغذية من الجذر','الظفر يطول بس ينكسر قبل ما يوصل الطول اللي تبينه.'],['جلدتك تحتاج ترطيب يومي','الجلدة حول الظفر ناشفة، وهذا يأثر على شكل الظفر كله.'],['أظافرك تحتاج لمعة طبيعية','الظفر صحي بس فاقد لمعته، ويبان تعبان بدون طلاء.']];
+function show(n){s=n;Q.querySelectorAll('.qs').forEach(function(d){d.hidden=+d.getAttribute('data-s')!==n});var c=Q.querySelector('.qcard');if(c)c.scrollTop=0}
+function result(){var r=R[ans[0]||0],gel=ans[1]===0||ans[1]===1;Q.querySelector('.qrt').textContent=r[0];Q.querySelector('.qrw').textContent=r[1];
+var st=EN?['Shape your nails with the glass file','Serum 3 times a day on clean, dry nails',gel?'After gel: keep going 30 days without a break':'Finish with the cream for hands and cuticles']:['شكّلي أظافرك بالمبرد الزجاجي','السيروم 3 مرات يوميًا على ظفر نظيف وجاف',gel?'بعد الجل: كمّلي 30 يوم بدون انقطاع':'كمّلي بالكريم لليد والجلدة'];
+var ol=Q.querySelector('.qrs');ol.textContent='';st.forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});
+var msg=EN?'Hi LUXEN, I took the nail quiz. My result: '+r[0]+'. Please send me the 30-day routine':'السلام عليكم، سويت اختبار الأظافر ونتيجتي: '+r[0]+'. أبغى روتين الـ30 يوم';
+Q.querySelector('.qwa').href='https://wa.me/966568642599?text='+encodeURIComponent(msg);show(4);tk('LX_Quiz_Done',{content_name:r[0],ab:ab})}
+function open(why){if(Q.hidden===false)return;opened=true;ls('lxq_seen','1');Q.hidden=false;B.classList.add('qm');show(0);tk('LX_Quiz_Open',{trigger:why,ab:ab})}
+function close(){Q.hidden=true;B.classList.remove('qm')}
+Q.addEventListener('click',function(e){var a=e.target.closest('[data-q],[data-a]');if(!a)return;var q=a.getAttribute('data-q');
+if(q==='close')close();else if(q==='start'){ans=[];show(1)}else if(q==='back'){ans.pop();show(s-1)}else if(q==='restart'){ans=[];show(1)}
+else if(a.hasAttribute('data-a')){ans[s-1]=+a.getAttribute('data-a');if(s<3)show(s+1);else result()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!Q.hidden)close()});
+var lk=LXR.querySelector('.qlink [data-q=open]');if(lk)lk.addEventListener('click',function(){open('link')});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-x=lxbuy]')){bought=true;ls('lxq_buy','1')}},true);
+function may(){return ab==='A'&&!bought&&!opened&&!ls('lxq_seen')&&!B.classList.contains('vm')&&!/checkout/.test(location.pathname)}
+var faq=LXR.querySelector('#faq');if(faq&&'IntersectionObserver'in window){var fo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fo.disconnect();setTimeout(function(){if(may())open('faq')},1500)}},{threshold:.3});fo.observe(faq)}
+var idle;function rs(){clearTimeout(idle);idle=setTimeout(function(){if(may())open('idle')},60000)}['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,rs,{passive:true})});rs();
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000&&may())setTimeout(function(){if(may())open('return')},600)});
+})();
 
-(function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
+(function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal','#lxq'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
 }var n=0,t=setInterval(function(){if(document.getElementById('lxk')){clearInterval(t);try{run()}catch(e){console.error('LXK',e)}}else if(++n>300)clearInterval(t)},100);}();

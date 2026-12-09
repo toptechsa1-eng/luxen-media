@@ -276,40 +276,5 @@ var idle;function rs(){clearTimeout(idle);idle=setTimeout(function(){if(may())op
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000&&may())setTimeout(function(){if(may())open('return')},600)});
 })();
 
-/* digital salesperson (Lahiq v0): reads what she does on the page and answers the doubt she has, in place. Half the visitors (holdout B) see nothing, so the lift can be measured. */
-(function(){var N=LXR.querySelector('#lxn');if(!N)return;var EN=!!window.LXK_EN,B=document.body,shown=0,last=0,bought=false,done={};
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function tk(ev,p){try{window.ttq&&ttq.track(ev,p||{})}catch(e){}}
-var ab=ls('lxn_ab');if(!ab){ab=Math.random()<.5?'A':'B';ls('lxn_ab',ab)}
-if(ls('lxq_buy'))bought=true;
-var M=EN?{
-price:['Split it into 4 payments','4 × 49.75 SAR with Tabby or Tamara, no interest or fees'],
-back:['Your double guarantee','Try it for 30 days. No difference? We refund you double, so you have nothing to lose'],
-end:['Still deciding?','Serum + 3 free gifts for 199 SAR instead of 299, with a double money-back guarantee'],
-video:['You can have nails like hers','Strong from the first 3 days, and the real change after 14 days']
-}:{
-price:['قسّميها على 4 دفعات','4 × 49.75 ريال مع تابي أو تمارا، بدون فوائد أو رسوم'],
-back:['ضمانك الدبل','جرّبيه 30 يوم، ما فرق معك؟ نرجّع لك فلوسك دبل. يعني ما عندك شي تخسرينه'],
-end:['للحين محتارة؟','السيروم و3 هدايا مجانًا بـ199 ريال بدل 299، ومعها ضمان دبل'],
-video:['تقدرين يصير عندك مثلها','تقوى من أول 3 أيام، والفرق الحقيقي بعد 14 يوم']
-};
-function ok(k){return ab==='A'&&!bought&&!done[k]&&shown<2&&Date.now()-last>25000&&N.hidden&&!B.classList.contains('vm')&&!B.classList.contains('qm')&&!/checkout/.test(location.pathname)}
-function show(k){if(!ok(k))return;done[k]=1;shown++;last=Date.now();N.querySelector('.nt').textContent=M[k][0];N.querySelector('.np').textContent=M[k][1];N.setAttribute('data-k',k);N.hidden=false;B.classList.add('nm');tk('LX_Nudge_Show',{type:k,ab:ab})}
-function hide(){N.hidden=true;B.classList.remove('nm')}
-N.querySelector('.nx').setAttribute('aria-label',EN?'Close':'إغلاق');
-N.addEventListener('click',function(e){if(e.target.closest('.nx'))hide();else if(e.target.closest('.nb')){tk('LX_Nudge_Click',{type:N.getAttribute('data-k'),ab:ab})}});
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-x=lxbuy]')){bought=true;ls('lxq_buy','1');setTimeout(hide,300)}},true);
-/* 1. she stays on the price box without buying */
-var off=LXR.querySelector('[data-offer]'),pt;if(off&&'IntersectionObserver'in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){pt=setTimeout(function(){show('price')},5000)}else clearTimeout(pt)},{threshold:.6}).observe(off)}
-/* 2. she leaves the page and comes back */
-var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000)setTimeout(function(){show('back')},800)});
-/* 3. she reaches the questions at the end without buying */
-var fq=LXR.querySelector('#faq');if(fq&&'IntersectionObserver'in window){var fo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fo.disconnect();setTimeout(function(){show('end')},4000)}},{threshold:.25});fo.observe(fq)}
-/* 4. she closes a customer's video */
-var vx=LXR.querySelector('#vmodal .vx');if(vx)vx.addEventListener('click',function(){setTimeout(function(){show('video')},700)});
-/* FAQ: when she opens a question, the answer gets its own buy button right under it */
-var href=(LXR.querySelector('[data-x=lxbuy]')||{}).href;LXR.querySelectorAll('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open||d.querySelector('.fqb')||!href)return;var a=document.createElement('a');a.className='fqb';a.setAttribute('data-x','lxbuy');a.href=href;a.textContent=EN?'Order now and save 237 SAR':'اطلبي الحين ووفّري 237 ريال';d.appendChild(a);tk('LX_FAQ_Open',{q:(d.querySelector('summary')||{}).textContent,ab:ab})})});
-})();
-
 (function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal','#lxq','#lxn'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
 }var n=0,t=setInterval(function(){if(document.getElementById('lxk')){clearInterval(t);try{run()}catch(e){console.error('LXK',e)}}else if(++n>300)clearInterval(t)},100);}();

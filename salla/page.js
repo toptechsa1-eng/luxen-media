@@ -261,7 +261,7 @@ var P=EN?[['Serum + double guarantee','Stronger from the first 3 days, and if yo
 var st=EN?['Shape your nails with the glass file','Serum 3 times a day on clean, dry nails',gel?'After gel: keep going 30 days without a break':'Finish with the cream for hands and cuticles']:['شكّلي أظافرك بالمبرد الزجاجي','السيروم 3 مرات يوميًا على ظفر نظيف وجاف',gel?'بعد الجل: كمّلي 30 يوم بدون انقطاع':'كمّلي بالكريم لليد والجلدة'];
 var ol=Q.querySelector('.qrs');ol.textContent='';st.forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});
 var msg=EN?'Hi LUXEN, I took the nail quiz. My result: '+r[0]+'. Please send me the 30-day routine':'السلام عليكم، سويت اختبار الأظافر ونتيجتي: '+r[0]+'. أبغى روتين الـ30 يوم';
-Q.querySelector('.qwa').href='https://wa.me/966568642599?text='+encodeURIComponent(msg);show(4);tk('LX_Quiz_Done',{content_name:r[0],ab:ab})}
+show(4);tk('LX_Quiz_Done',{content_name:r[0],ab:ab})}
 function open(why){if(Q.hidden===false)return;opened=true;ls('lxq_seen','1');Q.hidden=false;B.classList.add('qm');show(0);tk('LX_Quiz_Open',{trigger:why,ab:ab})}
 function close(){Q.hidden=true;B.classList.remove('qm')}
 Q.addEventListener('click',function(e){var a=e.target.closest('[data-q],[data-a]');if(!a)return;var q=a.getAttribute('data-q');
@@ -270,11 +270,46 @@ else if(a.hasAttribute('data-a')){ans[s-1]=+a.getAttribute('data-a');if(s<3)show
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!Q.hidden)close()});
 var lk=LXR.querySelector('.qlink [data-q=open]');if(lk)lk.addEventListener('click',function(){open('link')});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-x=lxbuy]')){bought=true;ls('lxq_buy','1')}},true);
-function may(){return ab==='A'&&!bought&&!opened&&!ls('lxq_seen')&&!B.classList.contains('vm')&&!/checkout/.test(location.pathname)}
+function may(){return false&&ab==='A'&&!bought&&!opened&&!ls('lxq_seen')&&!B.classList.contains('vm')&&!/checkout/.test(location.pathname)}
 var faq=LXR.querySelector('#faq');if(faq&&'IntersectionObserver'in window){var fo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fo.disconnect();setTimeout(function(){if(may())open('faq')},1500)}},{threshold:.3});fo.observe(faq)}
 var idle;function rs(){clearTimeout(idle);idle=setTimeout(function(){if(may())open('idle')},60000)}['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,rs,{passive:true})});rs();
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000&&may())setTimeout(function(){if(may())open('return')},600)});
 })();
 
-(function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal','#lxq'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
+/* digital salesperson (Lahiq v0): reads what she does on the page and answers the doubt she has, in place. Half the visitors (holdout B) see nothing, so the lift can be measured. */
+(function(){var N=LXR.querySelector('#lxn');if(!N)return;var EN=!!window.LXK_EN,B=document.body,shown=0,last=0,bought=false,done={};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function tk(ev,p){try{window.ttq&&ttq.track(ev,p||{})}catch(e){}}
+var ab=ls('lxn_ab');if(!ab){ab=Math.random()<.5?'A':'B';ls('lxn_ab',ab)}
+if(ls('lxq_buy'))bought=true;
+var M=EN?{
+price:['Split it into 4 payments','4 × 49.75 SAR with Tabby or Tamara, no interest or fees'],
+back:['Your double guarantee','Try it for 30 days. No difference? We refund you double, so you have nothing to lose'],
+end:['Still deciding?','Serum + 3 free gifts for 199 SAR instead of 299, with a double money-back guarantee'],
+video:['You can have nails like hers','Strong from the first 3 days, and the real change after 14 days']
+}:{
+price:['قسّميها على 4 دفعات','4 × 49.75 ريال مع تابي أو تمارا، بدون فوائد أو رسوم'],
+back:['ضمانك الدبل','جرّبيه 30 يوم، ما فرق معك؟ نرجّع لك فلوسك دبل. يعني ما عندك شي تخسرينه'],
+end:['للحين محتارة؟','السيروم و3 هدايا مجانًا بـ199 ريال بدل 299، ومعها ضمان دبل'],
+video:['تقدرين يصير عندك مثلها','تقوى من أول 3 أيام، والفرق الحقيقي بعد 14 يوم']
+};
+function ok(k){return ab==='A'&&!bought&&!done[k]&&shown<2&&Date.now()-last>25000&&N.hidden&&!B.classList.contains('vm')&&!B.classList.contains('qm')&&!/checkout/.test(location.pathname)}
+function show(k){if(!ok(k))return;done[k]=1;shown++;last=Date.now();N.querySelector('.nt').textContent=M[k][0];N.querySelector('.np').textContent=M[k][1];N.setAttribute('data-k',k);N.hidden=false;B.classList.add('nm');tk('LX_Nudge_Show',{type:k,ab:ab})}
+function hide(){N.hidden=true;B.classList.remove('nm')}
+N.querySelector('.nx').setAttribute('aria-label',EN?'Close':'إغلاق');
+N.addEventListener('click',function(e){if(e.target.closest('.nx'))hide();else if(e.target.closest('.nb')){tk('LX_Nudge_Click',{type:N.getAttribute('data-k'),ab:ab})}});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-x=lxbuy]')){bought=true;ls('lxq_buy','1');setTimeout(hide,300)}},true);
+/* 1. she stays on the price box without buying */
+var off=LXR.querySelector('[data-offer]'),pt;if(off&&'IntersectionObserver'in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){pt=setTimeout(function(){show('price')},7000)}else clearTimeout(pt)},{threshold:.6}).observe(off)}
+/* 2. she leaves the page and comes back */
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>5000)setTimeout(function(){show('back')},800)});
+/* 3. she reaches the questions at the end without buying */
+var fq=LXR.querySelector('#faq');if(fq&&'IntersectionObserver'in window){var fo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fo.disconnect();setTimeout(function(){show('end')},4000)}},{threshold:.25});fo.observe(fq)}
+/* 4. she closes a customer's video */
+var vx=LXR.querySelector('#vmodal .vx');if(vx)vx.addEventListener('click',function(){setTimeout(function(){show('video')},700)});
+/* FAQ: when she opens a question, the answer gets its own buy button right under it */
+var href=(LXR.querySelector('[data-x=lxbuy]')||{}).href;LXR.querySelectorAll('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open||d.querySelector('.fqb')||!href)return;var a=document.createElement('a');a.className='fqb';a.setAttribute('data-x','lxbuy');a.href=href;a.textContent=EN?'Order now and save 237 SAR':'اطلبي الحين ووفّري 237 ريال';d.appendChild(a);tk('LX_FAQ_Open',{q:(d.querySelector('summary')||{}).textContent,ab:ab})})});
+})();
+
+(function(){var f=document.getElementById('lxkf');if(!f){f=document.createElement('div');f.id='lxkf';document.body.appendChild(f);}f.setAttribute('dir',LXR.getAttribute('dir'));f.setAttribute('lang',LXR.getAttribute('lang'));['.bar','#vmodal','#lxq','#lxn'].forEach(function(s){var e=LXR.querySelector(s);if(e)f.appendChild(e);});})();
 }var n=0,t=setInterval(function(){if(document.getElementById('lxk')){clearInterval(t);try{run()}catch(e){console.error('LXK',e)}}else if(++n>300)clearInterval(t)},100);}();
